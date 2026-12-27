@@ -1,19 +1,13 @@
 {
   "domain": "fronius_wattpilot_lutarym",
   "name": "Fronius Wattpilot by Lutarym",
-  "version": "2.9.0",
-  "documentation": "https://github.com/Lutarym/fronius-wattpilot-by-lutarym",
-  "issue_tracker": "https://github.com/Lutarym/fronius-wattpilot-by-lutarym/issues",
-  "codeowners": [
-    "@Lutarym"
-  ],
+  "codeowners": ["@Lutarym"],
   "config_flow": true,
-  "iot_class": "local_push",
-  "requirements": [
-    "wattpilot-api==1.4.0"
-  ],
+  "documentation": "https://github.com/Lutarym/fronius-wattpilot-by-lutarym",
   "integration_type": "device",
-  "loggers": [
-    "wattpilot_api"
-  ]
+  "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Lutarym/fronius-wattpilot-by-lutarym/issues",
+  "loggers": ["wattpilot_api"],
+  "requirements": ["wattpilot-api==1.4.0"],
+  "version": "2.9.0"
 }
