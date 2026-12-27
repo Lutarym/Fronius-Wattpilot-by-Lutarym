@@ -349,3 +349,7 @@ logger:
     custom_components.fronius_wattpilot_lutarym: debug
     wattpilot_api: debug
 ```
+
+## Lizenz
+
+GNU General Public License v3.0 (GPL-3.0), siehe LICENSE.
