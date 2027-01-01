@@ -9,5 +9,5 @@
   "issue_tracker": "https://github.com/Lutarym/fronius-wattpilot-by-lutarym/issues",
   "loggers": ["wattpilot_api"],
   "requirements": ["wattpilot-api==1.4.0"],
-  "version": "2.9.0"
+  "version": "2.9.1"
 }
