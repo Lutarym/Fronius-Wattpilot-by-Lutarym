@@ -197,7 +197,13 @@ def _register_services(hass: HomeAssistant) -> None:
         registry = dr.async_get(hass)
         device = registry.async_get(device_id)
         if device is None:
-            raise ServiceValidationError(f"Unbekanntes Geraet: {device_id}")
+            raise ServiceValidationError(
+                translation_domain=DOMAIN,
+                translation_key="unknown_device",
+                translation_placeholders={
+                    "device_id": str(device_id),
+                },
+            )
 
         for entry_id in device.config_entries:
             entry = hass.config_entries.async_get_entry(entry_id)
@@ -205,7 +211,8 @@ def _register_services(hass: HomeAssistant) -> None:
                 continue
             if entry.state is not ConfigEntryState.LOADED:
                 raise ServiceValidationError(
-                    "Dieser Wattpilot ist gerade nicht geladen."
+                    translation_domain=DOMAIN,
+                    translation_key="not_loaded",
                 )
             coordinator: WattpilotCoordinator = entry.runtime_data
             try:
@@ -214,13 +221,22 @@ def _register_services(hass: HomeAssistant) -> None:
                 )
             except Exception as err:  # noqa: BLE001
                 raise HomeAssistantError(
-                    f"Die Property {call.data[ATTR_PROPERTY]} konnte nicht "
-                    f"gesetzt werden: {err}"
+                    translation_domain=DOMAIN,
+                    translation_key="set_property_failed",
+                    translation_placeholders={
+                        "property": str(call.data[ATTR_PROPERTY]),
+                        "error": str(err),
+                    },
                 ) from err
             return
 
         raise ServiceValidationError(
-            f"Dieses Geraet gehoert nicht zu {DOMAIN}: {device_id}"
+            translation_domain=DOMAIN,
+            translation_key="wrong_device",
+            translation_placeholders={
+                "domain": DOMAIN,
+                "device_id": str(device_id),
+            },
         )
 
     hass.services.async_register(

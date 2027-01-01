@@ -1160,5 +1160,28 @@
         }
       }
     }
+  },
+  "exceptions": {
+    "unknown_device": {
+      "message": "Unknown device: {device_id}"
+    },
+    "not_loaded": {
+      "message": "This Wattpilot is currently not loaded."
+    },
+    "set_property_failed": {
+      "message": "The property {property} could not be set: {error}"
+    },
+    "wrong_device": {
+      "message": "This device does not belong to {domain}: {device_id}"
+    },
+    "auth_failed": {
+      "message": "The Wattpilot rejected the password: {error}"
+    },
+    "cannot_connect": {
+      "message": "Could not connect to the Wattpilot: {error}"
+    },
+    "invalid_option": {
+      "message": "{option} is not possible for this selection list."
+    }
   }
 }

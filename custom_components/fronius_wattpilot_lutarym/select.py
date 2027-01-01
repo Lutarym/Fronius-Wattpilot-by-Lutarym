@@ -14,7 +14,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ServiceValidationError
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .const import SELECTS
+from .const import DOMAIN, SELECTS
 from .entity import WattpilotEntity
 
 _LOGGER = logging.getLogger(__name__)
@@ -79,6 +79,10 @@ class WattpilotSelect(WattpilotEntity, SelectEntity):
     async def async_select_option(self, option: str) -> None:
         if option not in self._reverse_map:
             raise ServiceValidationError(
-                f"{option} ist fuer diese Auswahlliste nicht moeglich."
+                translation_domain=DOMAIN,
+                translation_key="invalid_option",
+                translation_placeholders={
+                    "option": option,
+                },
             )
         await self.async_write_value(self._reverse_map[option])

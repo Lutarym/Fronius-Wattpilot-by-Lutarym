@@ -1,0 +1,1187 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Fronius Wattpilot by Lutarym",
+        "description": "Wattpilotへのローカル直接接続です。Froniusアカウントは不要です。",
+        "data": {
+          "host": "IPアドレス",
+          "password": "Wattpilotのパスワード"
+        },
+        "data_description": {
+          "host": "ホームネットワーク内のWattpilotのローカルIPアドレスです。",
+          "password": "Wattpilotアプリで設定したパスワードです。"
+        }
+      },
+      "reauth_confirm": {
+        "title": "パスワードを再入力",
+        "description": "保存済みのパスワードは{device}で使用できなくなりました。",
+        "data": {
+          "password": "Wattpilotのパスワード"
+        }
+      },
+      "reconfigure": {
+        "title": "接続を変更",
+        "description": "{device}のIPアドレスとパスワードを変更します。WattpilotのIPアドレスが変わった場合や、アプリでパスワードを変更した場合に使用します。同じデバイスである必要があります。",
+        "data": {
+          "host": "IPアドレス",
+          "password": "Wattpilotのパスワード"
+        },
+        "data_description": {
+          "host": "ホームネットワーク内のWattpilotのローカルIPアドレスです。",
+          "password": "Wattpilotアプリで設定したパスワードです。"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Wattpilotに接続できませんでした。IPアドレスとパスワードを確認してください。",
+      "unknown": "不明なエラーです。",
+      "invalid_auth": "Wattpilotがパスワードを拒否しました。"
+    },
+    "abort": {
+      "already_configured": "このWattpilotはすでに設定されています。",
+      "reauth_successful": "再認証に成功しました。",
+      "reconfigure_successful": "接続を変更しました。",
+      "wrong_device": "このアドレスでは別のWattpilotが応答しました。アドレスを確認するか、そのデバイスを別の統合として追加してください。"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "オプション",
+        "description": "作成するエンティティを設定します。",
+        "data": {
+          "only_available": "利用可能なエンティティのみ作成"
+        },
+        "data_description": {
+          "only_available": "接続時にWattpilotが実際に送信する値を確認し、その値のエンティティのみを作成します。オフにすると、可能なすべてのエンティティを作成します。"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "acu": {
+        "name": "許容電流"
+      },
+      "al1": {
+        "name": "アダプター制限 1"
+      },
+      "al2": {
+        "name": "アダプター制限 2"
+      },
+      "al3": {
+        "name": "アダプター制限 3"
+      },
+      "al4": {
+        "name": "アダプター制限 4"
+      },
+      "al5": {
+        "name": "アダプター制限 5"
+      },
+      "amt": {
+        "name": "温度による電流制限"
+      },
+      "apd": {
+        "name": "ファームウェアの説明"
+      },
+      "apd_project_name": {
+        "name": "ファームウェアのプロジェクト名"
+      },
+      "apd_version": {
+        "name": "ファームウェア説明のバージョン"
+      },
+      "apd_secure_version": {
+        "name": "ファームウェアのセキュアバージョン"
+      },
+      "apd_timestamp": {
+        "name": "ファームウェアのタイムスタンプ"
+      },
+      "apd_idf_ver": {
+        "name": "ファームウェアのIDFバージョン"
+      },
+      "apd_sha256": {
+        "name": "ファームウェアのSHA256"
+      },
+      "arv": {
+        "name": "アプリの推奨バージョン"
+      },
+      "awcp": {
+        "name": "Awattar 現在価格"
+      },
+      "awcp_start": {
+        "name": "Awattar 現在価格の開始"
+      },
+      "awcp_end": {
+        "name": "Awattar 現在価格の終了"
+      },
+      "awcp_marketprice": {
+        "name": "Awattar 市場価格"
+      },
+      "awpl": {
+        "name": "Awattar 価格リスト"
+      },
+      "car": {
+        "name": "車両の状態",
+        "state": {
+          "unknown_error": "不明またはエラー",
+          "idle": "車両なし",
+          "charging": "充電中",
+          "waitcar": "接続済み、待機中",
+          "complete": "充電完了",
+          "error": "エラー"
+        }
+      },
+      "cards": {
+        "name": "登録済みカード"
+      },
+      "cbl": {
+        "name": "ケーブルの電流制限"
+      },
+      "ccrv": {
+        "name": "充電コントローラーの推奨バージョン"
+      },
+      "ccu": {
+        "name": "充電コントローラーの更新進捗"
+      },
+      "ccw": {
+        "name": "現在接続中のWi-Fi"
+      },
+      "cdi": {
+        "name": "充電時間の情報"
+      },
+      "cdi_type": {
+        "name": "充電時間のタイプ",
+        "state": {
+          "duration": "時間",
+          "energy": "電力量"
+        }
+      },
+      "cdi_value": {
+        "name": "充電時間の値"
+      },
+      "clp": {
+        "name": "電流制限のプリセット"
+      },
+      "cus": {
+        "name": "ケーブルロック解除の状態",
+        "state": {
+          "unknown": "不明",
+          "unlocked": "ロック解除済み",
+          "unlockfailed": "ロック解除に失敗",
+          "locked": "ロック済み",
+          "lockfailed": "ロックに失敗",
+          "lockunlockpowerout": "停電時のロックまたは解除"
+        }
+      },
+      "cwsca": {
+        "name": "クラウドWS接続からの経過時間"
+      },
+      "deltaa": {
+        "name": "電流の差分"
+      },
+      "deltap": {
+        "name": "電力の差分"
+      },
+      "dns": {
+        "name": "DNSサーバー"
+      },
+      "ecf": {
+        "name": "ESP CPU周波数"
+      },
+      "ecf_source": {
+        "name": "ESP CPU周波数ソース",
+        "state": {
+          "xtal": "XTAL",
+          "pll": "PLL",
+          "v8m": "8M",
+          "apll": "APLL"
+        }
+      },
+      "ecf_source_freq_mhz": {
+        "name": "ESP CPUソース周波数"
+      },
+      "ecf_div": {
+        "name": "ESP CPU分周比"
+      },
+      "ecf_freq_mhz": {
+        "name": "ESP CPU周波数 MHz"
+      },
+      "eci": {
+        "name": "ESPチップ情報"
+      },
+      "eci_model": {
+        "name": "ESPチップのモデル",
+        "state": {
+          "esp32": "ESP32",
+          "esp32s2": "ESP32S2",
+          "esp32s3": "ESP32S3",
+          "esp32c3": "ESP32C3"
+        }
+      },
+      "eci_features": {
+        "name": "ESPチップの機能"
+      },
+      "eci_cores": {
+        "name": "ESPチップのコア数"
+      },
+      "eci_revision": {
+        "name": "ESPチップのリビジョン"
+      },
+      "efh": {
+        "name": "ESP 空きヒープ"
+      },
+      "efh32": {
+        "name": "ESP 空きヒープ 32"
+      },
+      "efh8": {
+        "name": "ESP 空きヒープ 8"
+      },
+      "efi": {
+        "name": "ESPフラッシュ情報"
+      },
+      "efi_spi_mode": {
+        "name": "ESPフラッシュ SPIモード",
+        "state": {
+          "qio": "QIO",
+          "qout": "QOUT",
+          "dio": "DIO",
+          "dout": "DOUT",
+          "fast_read": "FAST_READ",
+          "slow_read": "SLOW_READ"
+        }
+      },
+      "efi_spi_speed": {
+        "name": "ESPフラッシュ SPI速度",
+        "state": {
+          "v40m": "40M",
+          "v26m": "26M",
+          "v20m": "20M",
+          "v80m": "80M"
+        }
+      },
+      "efi_spi_size": {
+        "name": "ESPフラッシュ SPIサイズ",
+        "state": {
+          "v1mb": "1MB",
+          "v2mb": "2MB",
+          "v4mb": "4MB",
+          "v8mb": "8MB",
+          "v16mb": "16MB",
+          "max": "最大"
+        }
+      },
+      "ehs": {
+        "name": "ESP ヒープサイズ"
+      },
+      "emfh": {
+        "name": "ESP 最小空きヒープ"
+      },
+      "emhb": {
+        "name": "ESP 最大ヒープ"
+      },
+      "err": {
+        "name": "エラーの状態",
+        "state": {
+          "none": "エラーなし",
+          "fiac": "漏れ電流 AC",
+          "fidc": "漏れ電流 DC",
+          "phase": "相エラー",
+          "overvolt": "過電圧",
+          "overamp": "過電流",
+          "diode": "ダイオードエラー",
+          "ppinvalid": "無効なケーブルコード",
+          "gndinvalid": "接地不良",
+          "contactorstuck": "接触器の固着",
+          "contactormiss": "接触器が作動しない",
+          "fiunknown": "漏れ電流 不明",
+          "unknown": "不明",
+          "overtemp": "過熱",
+          "nocomm": "通信なし",
+          "statuslockstuckopen": "ロックが開いたまま固着",
+          "statuslockstucklocked": "ロックが閉じたまま固着",
+          "reserved20": "予約20",
+          "reserved21": "予約21",
+          "reserved22": "予約22",
+          "reserved23": "予約23",
+          "reserved24": "予約24"
+        }
+      },
+      "esr": {
+        "name": "RTCリセットの理由",
+        "state": {
+          "no_mean": "平均化なし",
+          "poweron_reset": "POWERON_RESET",
+          "sw_reset": "SW_RESET",
+          "owdt_reset": "OWDT_RESET",
+          "deepsleep_reset": "DEEPSLEEP_RESET",
+          "sdio_reset": "SDIO_RESET",
+          "tg0wdt_sys_reset": "TG0WDT_SYS_RESET",
+          "tg1wdt_sys_reset": "TG1WDT_SYS_RESET",
+          "rtcwdt_sys_reset": "RTCWDT_SYS_RESET",
+          "intrusion_reset": "INTRUSION_RESET",
+          "tgwdt_cpu_reset": "TGWDT_CPU_RESET",
+          "sw_cpu_reset": "SW_CPU_RESET",
+          "rtcwdt_cpu_reset": "RTCWDT_CPU_RESET",
+          "ext_cpu_reset": "EXT_CPU_RESET",
+          "rtcwdt_brown_out_reset": "RTCWDT_BROWN_OUT_RESET",
+          "rtcwdt_rtc_reset": "RTCWDT_RTC_RESET"
+        }
+      },
+      "eto": {
+        "name": "積算電力量 合計"
+      },
+      "etop": {
+        "name": "保存済み積算電力量"
+      },
+      "fam": {
+        "name": "PVバッテリー制限"
+      },
+      "fbuf_age": {
+        "name": "Froniusデータの経過時間"
+      },
+      "fbuf_akkumode": {
+        "name": "バッテリーモード"
+      },
+      "fbuf_akkusoc": {
+        "name": "バッテリー残量"
+      },
+      "fbuf_ohmpilotstate": {
+        "name": "Ohmpilotの状態"
+      },
+      "fbuf_ohmpilottemperature": {
+        "name": "Ohmpilotの温度"
+      },
+      "fbuf_pactotal": {
+        "name": "AC電力 合計"
+      },
+      "fbuf_pakku": {
+        "name": "バッテリー電力"
+      },
+      "fbuf_pgrid": {
+        "name": "系統電力"
+      },
+      "fbuf_ppv": {
+        "name": "PV電力"
+      },
+      "fem": {
+        "name": "フラッシュ暗号化モード",
+        "state": {
+          "disabled": "無効",
+          "development": "開発",
+          "release": "リリース"
+        }
+      },
+      "ferm": {
+        "name": "有効な丸めモード"
+      },
+      "ffb": {
+        "name": "ロックのフィードバック",
+        "state": {
+          "noproblem": "問題なし",
+          "problemlock": "ロック時の問題",
+          "problemunlock": "ロック解除時の問題"
+        }
+      },
+      "ffba": {
+        "name": "ロックフィードバックの経過時間"
+      },
+      "ffna": {
+        "name": "工場出荷時の表示名"
+      },
+      "fhz": {
+        "name": "周波数"
+      },
+      "fot": {
+        "name": "Ohmpilotの温度制限"
+      },
+      "frm": {
+        "name": "丸めモード",
+        "state": {
+          "preferpowerfromgrid": "系統からの電力を優先",
+          "default": "既定",
+          "preferpowertogrid": "系統への電力を優先"
+        }
+      },
+      "fsptws": {
+        "name": "単相への強制切り替えの要求開始"
+      },
+      "fwan": {
+        "name": "工場出荷時のWi-Fi AP名"
+      },
+      "fwc": {
+        "name": "車両制御ファームウェア"
+      },
+      "fwv": {
+        "name": "ファームウェアバージョン"
+      },
+      "host": {
+        "name": "ホスト名"
+      },
+      "ido": {
+        "name": "インバーターデータの上書き"
+      },
+      "inva": {
+        "name": "インバーターデータの経過時間"
+      },
+      "lbp": {
+        "name": "最後のボタン操作"
+      },
+      "lccfc": {
+        "name": "充電中から変化した最後の車両状態"
+      },
+      "lccfi": {
+        "name": "待機中から変化した最後の車両状態"
+      },
+      "lcctc": {
+        "name": "充電中に変化した最後の車両状態"
+      },
+      "lck": {
+        "name": "有効なロック設定",
+        "state": {
+          "normal": "通常",
+          "autounlock": "自動ロック解除",
+          "alwayslock": "常にロック",
+          "forceunlock": "強制ロック解除"
+        }
+      },
+      "led": {
+        "name": "LED情報"
+      },
+      "lfspt": {
+        "name": "最後の単相強制切り替え"
+      },
+      "lmsc": {
+        "name": "最後のモデル状態の変化"
+      },
+      "loa": {
+        "name": "負荷分散の電流"
+      },
+      "loc": {
+        "name": "ローカル時刻"
+      },
+      "lom": {
+        "name": "負荷分散のメンバー"
+      },
+      "los": {
+        "name": "負荷分散の状態"
+      },
+      "lpsc": {
+        "name": "最後のPV余剰計算"
+      },
+      "lssfc": {
+        "name": "STA接続からの最後の切り替え"
+      },
+      "lsstc": {
+        "name": "STA接続への最後の切り替え"
+      },
+      "map": {
+        "name": "負荷の割り当て"
+      },
+      "mcpea": {
+        "name": "最小充電休止の終了"
+      },
+      "mod": {
+        "name": "モジュール基板のバージョン"
+      },
+      "modelstatus": {
+        "name": "モデルの状態",
+        "state": {
+          "notchargingbecausenochargectrldata": "充電していません、充電制御データなし",
+          "notchargingbecauseovertemperature": "過熱のため充電していません",
+          "notchargingbecauseaccesscontrolwait": "充電していません、アクセス許可待ち",
+          "chargingbecauseforcestateon": "充電中、強制オン",
+          "notchargingbecauseforcestateoff": "充電していません、強制オフ",
+          "notchargingbecausescheduler": "スケジュールにより充電していません",
+          "notchargingbecauseenergylimit": "充電していません、電力量の上限に到達",
+          "chargingbecauseawattarpricelow": "充電中、電気料金が安い",
+          "chargingbecauseautomaticstoptestladung": "充電中、テスト充電",
+          "chargingbecauseautomaticstopnotenoughtime": "充電中、時間不足",
+          "chargingbecauseautomaticstop": "自動停止まで充電中",
+          "chargingbecauseautomaticstopnoclock": "充電中、時刻情報なし",
+          "chargingbecausepvsurplus": "PV余剰で充電中",
+          "chargingbecausefallbackgoedefault": "充電中、フォールバックモード",
+          "chargingbecausefallbackgoescheduler": "充電中、スケジュール付きフォールバック",
+          "chargingbecausefallbackdefault": "充電中、既定のフォールバック",
+          "notchargingbecausefallbackgoeawattar": "充電していません、価格フォールバック",
+          "notchargingbecausefallbackawattar": "充電していません、価格フォールバック",
+          "notchargingbecausefallbackautomaticstop": "充電していません、自動停止フォールバック",
+          "chargingbecausecarcompatibilitykeepalive": "車両の互換性のため充電中",
+          "chargingbecausechargepausenotallowed": "充電中、休止は許可されていません",
+          "notchargingbecausesimulateunplugging": "充電していません、プラグ抜きをシミュレート中",
+          "notchargingbecausephaseswitch": "充電していません、相の切り替え中",
+          "notchargingbecauseminpauseduration": "充電していません、最小休止時間中"
+        }
+      },
+      "msi": {
+        "name": "モデルの内部状態",
+        "state": {
+          "notchargingbecausenochargectrldata": "充電していません、充電制御データなし",
+          "notchargingbecauseovertemperature": "過熱のため充電していません",
+          "notchargingbecauseaccesscontrolwait": "充電していません、アクセス許可待ち",
+          "chargingbecauseforcestateon": "充電中、強制オン",
+          "notchargingbecauseforcestateoff": "充電していません、強制オフ",
+          "notchargingbecausescheduler": "スケジュールにより充電していません",
+          "notchargingbecauseenergylimit": "充電していません、電力量の上限に到達",
+          "chargingbecauseawattarpricelow": "充電中、電気料金が安い",
+          "chargingbecauseautomaticstoptestladung": "充電中、テスト充電",
+          "chargingbecauseautomaticstopnotenoughtime": "充電中、時間不足",
+          "chargingbecauseautomaticstop": "自動停止まで充電中",
+          "chargingbecauseautomaticstopnoclock": "充電中、時刻情報なし",
+          "chargingbecausepvsurplus": "PV余剰で充電中",
+          "chargingbecausefallbackgoedefault": "充電中、フォールバックモード",
+          "chargingbecausefallbackgoescheduler": "充電中、スケジュール付きフォールバック",
+          "chargingbecausefallbackdefault": "充電中、既定のフォールバック",
+          "notchargingbecausefallbackgoeawattar": "充電していません、価格フォールバック",
+          "notchargingbecausefallbackawattar": "充電していません、価格フォールバック",
+          "notchargingbecausefallbackautomaticstop": "充電していません、自動停止フォールバック",
+          "chargingbecausecarcompatibilitykeepalive": "車両の互換性のため充電中",
+          "chargingbecausechargepausenotallowed": "充電中、休止は許可されていません",
+          "notchargingbecausesimulateunplugging": "充電していません、プラグ抜きをシミュレート中",
+          "notchargingbecausephaseswitch": "充電していません、相の切り替え中",
+          "notchargingbecauseminpauseduration": "充電していません、最小休止時間中"
+        }
+      },
+      "nif": {
+        "name": "デフォルトルート"
+      },
+      "nrg": {
+        "name": "充電電力量"
+      },
+      "nrg_ul1": {
+        "name": "充電電圧 L1"
+      },
+      "nrg_ul2": {
+        "name": "充電電圧 L2"
+      },
+      "nrg_ul3": {
+        "name": "充電電圧 L3"
+      },
+      "nrg_un": {
+        "name": "充電電圧 N"
+      },
+      "nrg_il1": {
+        "name": "充電電流 L1"
+      },
+      "nrg_il2": {
+        "name": "充電電流 L2"
+      },
+      "nrg_il3": {
+        "name": "充電電流 L3"
+      },
+      "nrg_pl1": {
+        "name": "充電電力 L1"
+      },
+      "nrg_pl2": {
+        "name": "充電電力 L2"
+      },
+      "nrg_pl3": {
+        "name": "充電電力 L3"
+      },
+      "nrg_pn": {
+        "name": "充電電力 N"
+      },
+      "nrg_ptotal": {
+        "name": "充電電力 合計"
+      },
+      "nrg_pfl1": {
+        "name": "充電力率 L1"
+      },
+      "nrg_pfl2": {
+        "name": "充電力率 L2"
+      },
+      "nrg_pfl3": {
+        "name": "充電力率 L3"
+      },
+      "nrg_pfn": {
+        "name": "充電力率 N"
+      },
+      "oca": {
+        "name": "OTAクラウド アプリ"
+      },
+      "ocl": {
+        "name": "OTAクラウド サイズ"
+      },
+      "ocm": {
+        "name": "OTAクラウド メッセージ"
+      },
+      "ocp": {
+        "name": "OTAクラウド 進捗"
+      },
+      "ocs": {
+        "name": "OTAクラウド 状態",
+        "state": {
+          "idle": "車両なし",
+          "updating": "更新中",
+          "failed": "失敗",
+          "succeeded": "成功"
+        }
+      },
+      "ocu": {
+        "name": "OTAクラウド ブランチ"
+      },
+      "oem": {
+        "name": "OEMメーカー"
+      },
+      "onv": {
+        "name": "OTA 最新バージョン"
+      },
+      "otap": {
+        "name": "OTA パーティション"
+      },
+      "pakku": {
+        "name": "バッテリー電力"
+      },
+      "part": {
+        "name": "パーティションテーブル"
+      },
+      "pgrid": {
+        "name": "系統電力"
+      },
+      "pha": {
+        "name": "相"
+      },
+      "pnp": {
+        "name": "相数"
+      },
+      "ppv": {
+        "name": "PV電力"
+      },
+      "pto": {
+        "name": "パーティションテーブルのオフセット"
+      },
+      "pvopt_averagepakku": {
+        "name": "バッテリー電力 平均"
+      },
+      "pvopt_averagepgrid": {
+        "name": "系統電力 平均"
+      },
+      "pvopt_averagepohmpilot": {
+        "name": "Ohmpilot電力 平均"
+      },
+      "pvopt_averageppv": {
+        "name": "PV電力 平均"
+      },
+      "pvopt_deltaa": {
+        "name": "電流の差分"
+      },
+      "pvopt_deltap": {
+        "name": "電力の差分"
+      },
+      "pvopt_specialcase": {
+        "name": "PVOpt 特殊ケース"
+      },
+      "pwm": {
+        "name": "希望する相モード",
+        "state": {
+          "force_3": "三相を強制",
+          "wish_1": "単相を希望",
+          "wish_3": "三相を希望"
+        }
+      },
+      "qsc": {
+        "name": "クラウドのキューサイズ"
+      },
+      "qsw": {
+        "name": "WSのキューサイズ"
+      },
+      "rbc": {
+        "name": "再起動回数"
+      },
+      "rbt": {
+        "name": "起動からの経過時間"
+      },
+      "rcd": {
+        "name": "漏れ電流検出"
+      },
+      "rfb": {
+        "name": "リレーのフィードバック"
+      },
+      "rr": {
+        "name": "ESPリセットの理由",
+        "state": {
+          "unknown": "不明",
+          "poweron": "POWERON",
+          "ext": "EXT",
+          "sw": "SW",
+          "panic": "PANIC",
+          "int_wdt": "INT_WDT",
+          "task_wdt": "TASK_WDT",
+          "wdt": "WDT",
+          "deepsleep": "DEEPSLEEP",
+          "brownout": "BROWNOUT",
+          "sdio": "SDIO"
+        }
+      },
+      "rssi": {
+        "name": "Wi-Fi信号強度"
+      },
+      "scaa": {
+        "name": "Wi-Fiスキャンの経過時間"
+      },
+      "scan": {
+        "name": "検出したWi-Fiアクセスポイント"
+      },
+      "scas": {
+        "name": "Wi-Fiスキャンの状態",
+        "state": {
+          "none": "エラーなし",
+          "scanning": "スキャン中",
+          "finished": "完了",
+          "failed": "失敗"
+        }
+      },
+      "sch_satur": {
+        "name": "充電スケジュール 土曜日"
+      },
+      "sch_satur_control": {
+        "name": "充電スケジュール制御 土曜日",
+        "state": {
+          "disabled": "無効",
+          "inside": "時間帯の範囲内",
+          "outside": "時間帯の範囲外"
+        }
+      },
+      "sch_sund": {
+        "name": "充電スケジュール 日曜日"
+      },
+      "sch_sund_control": {
+        "name": "充電スケジュール制御 日曜日",
+        "state": {
+          "disabled": "無効",
+          "inside": "時間帯の範囲内",
+          "outside": "時間帯の範囲外"
+        }
+      },
+      "sch_week": {
+        "name": "充電スケジュール 平日"
+      },
+      "sch_week_control": {
+        "name": "充電スケジュール制御 平日",
+        "state": {
+          "disabled": "無効",
+          "inside": "時間帯の範囲内",
+          "outside": "時間帯の範囲外"
+        }
+      },
+      "sse": {
+        "name": "シリアル番号"
+      },
+      "tma": {
+        "name": "温度センサー"
+      },
+      "tma_1": {
+        "name": "温度センサー 1"
+      },
+      "tma_2": {
+        "name": "温度センサー 2"
+      },
+      "tpa": {
+        "name": "合計電力 平均"
+      },
+      "ts": {
+        "name": "タイムサーバー"
+      },
+      "tsom": {
+        "name": "タイムサーバーの動作モード",
+        "state": {
+          "poll": "POLL",
+          "listenonly": "LISTENONLY"
+        }
+      },
+      "tssi": {
+        "name": "タイムサーバーの同期間隔"
+      },
+      "tssm": {
+        "name": "タイムサーバーの同期モード",
+        "state": {
+          "immed": "即時",
+          "smooth": "スムーズ"
+        }
+      },
+      "tsss": {
+        "name": "タイムサーバーの同期状態",
+        "state": {
+          "reset": "RESET",
+          "completed": "完了",
+          "in_progress": "進行中"
+        }
+      },
+      "typ": {
+        "name": "デバイスタイプ"
+      },
+      "var": {
+        "name": "バリエーション",
+        "state": {
+          "v11kw_16a": "11kW/16A",
+          "v22kw_32a": "22kW/32A"
+        }
+      },
+      "wcb": {
+        "name": "Wi-Fi 現在のMACアドレス"
+      },
+      "wcch": {
+        "name": "HTTP接続クライアント数"
+      },
+      "wccw": {
+        "name": "WS接続クライアント数"
+      },
+      "wfb": {
+        "name": "Wi-Fi 失敗したMACアドレス"
+      },
+      "wh": {
+        "name": "開始からの積算電力量"
+      },
+      "wpb": {
+        "name": "Wi-Fi 予定MACアドレス"
+      },
+      "wsc": {
+        "name": "Wi-Fi STA エラー回数"
+      },
+      "wsm": {
+        "name": "Wi-Fi STA エラーメッセージ"
+      },
+      "wsms": {
+        "name": "Wi-Fi ステートマシンの状態",
+        "state": {
+          "none": "エラーなし",
+          "scanning": "スキャン中",
+          "connecting": "接続中",
+          "connected": "接続済み"
+        }
+      },
+      "wss": {
+        "name": "Wi-Fi SSID"
+      },
+      "wst": {
+        "name": "Wi-Fi STA 状態",
+        "state": {
+          "idle_status": "待機中",
+          "no_ssid_avail": "ネットワークが見つかりません",
+          "scan_completed": "スキャン完了",
+          "connected": "接続済み",
+          "connect_failed": "接続失敗",
+          "connection_lost": "接続が切れました",
+          "disconnected": "切断済み",
+          "connecting": "接続中",
+          "disconnecting": "切断中",
+          "no_shield": "ネットワークモジュールなし"
+        }
+      },
+      "card_energy_total": {
+        "name": "{card} 合計電力量"
+      },
+      "card_energy_session": {
+        "name": "{card} 前回の充電電力量"
+      },
+      "active_card": {
+        "name": "使用中のRFIDカード"
+      }
+    },
+    "binary_sensor": {
+      "adi": {
+        "name": "アダプター(16A)制限"
+      },
+      "alw": {
+        "name": "充電許可"
+      },
+      "cca": {
+        "name": "クラウドのクライアント認証"
+      },
+      "cpe": {
+        "name": "CP有効"
+      },
+      "cpr": {
+        "name": "CP有効化の要求"
+      },
+      "cws": {
+        "name": "クラウドWS開始"
+      },
+      "cwsc": {
+        "name": "クラウドWS接続"
+      },
+      "ful": {
+        "name": "変動料金を使用"
+      },
+      "ocuca": {
+        "name": "OTAクラウドのクライアント認証を使用"
+      },
+      "sbe": {
+        "name": "セキュアブート有効"
+      },
+      "car_connected": {
+        "name": "車両接続"
+      },
+      "card_active": {
+        "name": "{card} 充電中"
+      }
+    },
+    "number": {
+      "ama": {
+        "name": "最大電流制限"
+      },
+      "amp": {
+        "name": "充電電流"
+      },
+      "awp": {
+        "name": "Awattar 上限価格"
+      },
+      "cco": {
+        "name": "車両の電力消費率"
+      },
+      "dwo": {
+        "name": "充電電力量の上限"
+      },
+      "fmt": {
+        "name": "最小充電時間"
+      },
+      "fst": {
+        "name": "開始電力"
+      },
+      "lbr": {
+        "name": "LEDの明るさ"
+      },
+      "lof": {
+        "name": "負荷分散のフォールバック"
+      },
+      "lop": {
+        "name": "負荷分散の優先度"
+      },
+      "lot": {
+        "name": "負荷分散の合計電流"
+      },
+      "mca": {
+        "name": "最小充電電流"
+      },
+      "mci": {
+        "name": "最小充電間隔"
+      },
+      "mcpd": {
+        "name": "充電休止の最小時間"
+      },
+      "mptwt": {
+        "name": "相切り替えの最小待機時間"
+      },
+      "mpwst": {
+        "name": "希望相の切り替え最小時間"
+      },
+      "po": {
+        "name": "優先度オフセット"
+      },
+      "psh": {
+        "name": "相切り替えのヒステリシス"
+      },
+      "psmd": {
+        "name": "単相強制の継続時間"
+      },
+      "sh": {
+        "name": "停止のヒステリシス"
+      },
+      "spl3": {
+        "name": "三相切り替えのしきい値"
+      },
+      "sumd": {
+        "name": "プラグ抜きシミュレーションの時間"
+      },
+      "tof": {
+        "name": "タイムゾーンのオフセット"
+      },
+      "trx": {
+        "name": "トランザクション"
+      },
+      "zfo": {
+        "name": "ゼロ売電のオフセット"
+      }
+    },
+    "select": {
+      "acs": {
+        "name": "アクセスの状態",
+        "state": {
+          "open": "開放",
+          "wait": "許可待ち"
+        }
+      },
+      "awc": {
+        "name": "Awattarの国",
+        "state": {
+          "austria": "オーストリア",
+          "germany": "ドイツ"
+        }
+      },
+      "frc": {
+        "name": "強制状態",
+        "state": {
+          "neutral": "ニュートラル",
+          "off": "オフ",
+          "on": "オン"
+        }
+      },
+      "lmo": {
+        "name": "充電モード",
+        "state": {
+          "standard": "標準",
+          "eco": "エコモード",
+          "nexttrip": "ネクストトリップモード"
+        }
+      },
+      "loty": {
+        "name": "負荷分散のタイプ",
+        "state": {
+          "static": "静的",
+          "dynamic": "動的"
+        }
+      },
+      "psm": {
+        "name": "相切り替えモード",
+        "state": {
+          "auto": "自動",
+          "force_1": "単相を強制",
+          "force_3": "三相を強制"
+        }
+      },
+      "tds": {
+        "name": "サマータイムモード",
+        "state": {
+          "none": "エラーなし",
+          "europeansummertime": "欧州サマータイム",
+          "usdaylighttime": "米国サマータイム"
+        }
+      },
+      "ust": {
+        "name": "ロック解除の設定",
+        "state": {
+          "normal": "通常",
+          "autounlock": "自動ロック解除",
+          "alwayslock": "常にロック"
+        }
+      }
+    },
+    "switch": {
+      "bac": {
+        "name": "ボタンによる電流変更を許可"
+      },
+      "cwe": {
+        "name": "クラウドWS有効"
+      },
+      "esk": {
+        "name": "電力量の設定 kWh"
+      },
+      "fsp": {
+        "name": "単相を強制"
+      },
+      "fup": {
+        "name": "PV余剰"
+      },
+      "fzf": {
+        "name": "ゼロ売電"
+      },
+      "hsa": {
+        "name": "HTTP STA認証"
+      },
+      "hws": {
+        "name": "HTTP STA接続可能"
+      },
+      "loe": {
+        "name": "負荷分散有効"
+      },
+      "lse": {
+        "name": "LED省エネ"
+      },
+      "nmo": {
+        "name": "ノルウェーモード"
+      },
+      "su": {
+        "name": "プラグ抜きをシミュレート"
+      },
+      "sua": {
+        "name": "常にプラグ抜きをシミュレート"
+      },
+      "tse": {
+        "name": "タイムサーバー有効"
+      },
+      "upo": {
+        "name": "停電時にロック解除"
+      },
+      "wen": {
+        "name": "Wi-Fi有効"
+      }
+    },
+    "text": {
+      "cch": {
+        "name": "充電中の色"
+      },
+      "cfi": {
+        "name": "完了時の色"
+      },
+      "cid": {
+        "name": "待機中の色"
+      },
+      "ct": {
+        "name": "車両タイプ"
+      },
+      "cwc": {
+        "name": "車両待ちの色"
+      },
+      "fna": {
+        "name": "表示名"
+      },
+      "log": {
+        "name": "負荷分散グループID"
+      },
+      "utc": {
+        "name": "UTC時刻"
+      },
+      "wan": {
+        "name": "Wi-Fi AP名"
+      }
+    },
+    "button": {
+      "reboot": {
+        "name": "再起動"
+      }
+    }
+  },
+  "services": {
+    "set_property": {
+      "name": "プロパティを設定",
+      "description": "Wattpilotの任意のプロパティを設定します。",
+      "fields": {
+        "device_id": {
+          "name": "デバイス",
+          "description": "書き込み先のWattpilotです。"
+        },
+        "property": {
+          "name": "プロパティ",
+          "description": "プロパティのキー(例: ampまたはfrc)。"
+        },
+        "value": {
+          "name": "値",
+          "description": "プロパティの新しい値です。"
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "unknown_device": {
+      "message": "不明なデバイス: {device_id}"
+    },
+    "not_loaded": {
+      "message": "このWattpilotは現在読み込まれていません。"
+    },
+    "set_property_failed": {
+      "message": "プロパティ{property}を設定できませんでした: {error}"
+    },
+    "wrong_device": {
+      "message": "このデバイスは{domain}のものではありません: {device_id}"
+    },
+    "auth_failed": {
+      "message": "Wattpilotがパスワードを拒否しました: {error}"
+    },
+    "cannot_connect": {
+      "message": "Wattpilotに接続できません: {error}"
+    },
+    "invalid_option": {
+      "message": "{option}はこの選択リストでは使用できません。"
+    }
+  }
+}

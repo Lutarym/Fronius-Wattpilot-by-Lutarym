@@ -17,7 +17,7 @@ from wattpilot_api.exceptions import AuthenticationError
 
 from .api import WattpilotAPI
 from .cards import parse_cards
-from .const import DEFAULT_ONLY_AVAILABLE, OPT_ONLY_AVAILABLE
+from .const import DEFAULT_ONLY_AVAILABLE, DOMAIN, OPT_ONLY_AVAILABLE
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -118,12 +118,20 @@ class WattpilotCoordinator(DataUpdateCoordinator[dict[str, Any]]):
             # Ein erneuter Verbindungsversuch waere zwecklos.
             self.connected = False
             raise ConfigEntryAuthFailed(
-                f"Der Wattpilot hat das Passwort abgelehnt: {err}"
+                translation_domain=DOMAIN,
+                translation_key="auth_failed",
+                translation_placeholders={
+                    "error": str(err),
+                },
             ) from err
         except Exception as err:  # noqa: BLE001
             self.connected = False
             raise ConfigEntryNotReady(
-                f"Verbindung zum Wattpilot nicht moeglich: {err}"
+                translation_domain=DOMAIN,
+                translation_key="cannot_connect",
+                translation_placeholders={
+                    "error": str(err),
+                },
             ) from err
 
         self.connected = True
