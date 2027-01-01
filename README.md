@@ -1,346 +1,348 @@
 # Fronius Wattpilot by Lutarym
 
-Home Assistant Integration für die lokale Kommunikation mit dem Fronius Wattpilot.
+**English** · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md)
 
-Es wird kein Fronius-Konto und keine Cloud-Verbindung benötigt.
+Home Assistant integration for local communication with the Fronius Wattpilot.
 
-## Funktionsumfang
+No Fronius account and no cloud connection are needed.
 
-Die Integration kennt **254 Entitäten**. Angelegt werden davon nur die, die Ihr Gerät tatsächlich meldet.
+## Scope
 
-### Standardmäßig aktiv
+The integration knows **254 entities**. Only those that your device actually reports are created.
 
-Aktiv ist nur, was man täglich braucht. Acht feste Entitäten:
+### Active by default
 
-| Entität | Art | Bedeutung |
+Only what you need every day is active. Eight fixed entities:
+
+| Entity | Kind | Meaning |
 |---|---|---|
-| Fahrzeugstatus | Sensor | Kein Fahrzeug, Lädt, Angesteckt wartet, Ladung abgeschlossen |
-| Fahrzeug angesteckt | Ja/Nein | ob ein Auto am Kabel hängt |
-| Lademodus | Auswahl | Standard, Eco Mode, Next Trip Mode |
-| Ladestrom | Zahl | 6 bis 32 A |
-| Gesamtleistung | Sensor | aktuelle Ladeleistung in W |
-| Gesamtenergie | Sensor | Zählerstand, geeignet für das Energie-Dashboard |
-| Energie seit Anstecken | Sensor | Energie der laufenden Ladung |
-| Fehlerstatus | Sensor | Klartext, zum Beispiel Überstrom oder Übertemperatur |
+| Car State | Sensor | No car, Charging, Connected waiting, Charging complete |
+| Car connected | Yes/No | whether a car is attached to the cable |
+| Logic Mode | Select | Standard, Eco Mode, Next Trip Mode |
+| Charging Current | Number | 6 to 32 A |
+| Charging Power Total | Sensor | current charging power in W |
+| Energy Counter Total | Sensor | meter reading, suitable for the energy dashboard |
+| Energy Counter Since Start | Sensor | energy of the current charge |
+| Error State | Sensor | plain text, for example overcurrent or overtemperature |
 
-Dazu kommen die Entitäten für die RFID-Chips: eine je Chip für den Gesamtzähler, die letzte Ladung und den Ladevorgang, sowie einmalig die aktive Karte. Diese entstehen nur, wenn Chips im Gerät hinterlegt sind. Ebenfalls ab Werk aktiv sind **Registrierte RFID-Karten** und **Aktive Transaktion**. Einzelheiten im Abschnitt zu den RFID-Chips.
+In addition there are the entities for the RFID chips: one per chip for the total counter, the last charge and the charging process, plus the active card once. They are only created if chips are stored in the device. **Registered Cards** and **Transaction** are also active by default. Details are in the section on the RFID chips.
 
-Alle übrigen Entitäten sind vorhanden, aber deaktiviert. Einschalten geht unter Einstellungen, Geräte und Dienste, Entitäten: Entität suchen, anklicken, Zahnrad, Aktiviert einschalten.
+All other entities exist but are disabled. To enable them go to Settings, Devices & services, Entities: search for the entity, click it, gear icon, switch on Enabled.
 
-### Verfügbar, aber deaktiviert
+### Available but disabled
 
-### Laden und Steuerung
+### Charging and control
 
-| Funktion | Typ | Property |
+| Function | Type | Property |
 |---|---|---|
-| Ladestrom | Zahl, 6 bis 32 A | `amp` |
-| Maximaler Stromgrenzwert | Zahl | `ama` |
-| Minimaler Ladestrom | Zahl | `mca` |
-| Lademodus | Auswahl: Default, Awattar, AutomaticStop | `lmo` |
-| Force State | Auswahl: Neutral, Off, On | `frc` |
-| Phasenumschaltung | Auswahl: Auto, 1-phasig, 3-phasig | `psm` |
-| Einphasig erzwingen | Schalter | `fsp` |
-| Zugriffsfreigabe | Auswahl: Open, Wait | `acs` |
-| Kabelverriegelung | Auswahl: Normal, AutoUnlock, AlwaysLock | `ust` |
-| Ladeenergie-Grenze | Zahl in Wh | `dwo` |
-| Fahrzeugstatus | Sensor: Idle, Charging, WaitCar, Complete, Error | `car` |
-| Ladegrund | Sensor mit 25 Klartext-Zuständen | `modelStatus` |
-| Fehlerstatus | Sensor mit Klartext | `err` |
-| Erlaubter Strom des Fahrzeugs | Sensor in A | `acu` |
-| Laden erlaubt | Binärsensor | `alw` |
+| Charging current | Number, 6 to 32 A | `amp` |
+| Maximum current limit | Number | `ama` |
+| Minimum charging current | Number | `mca` |
+| Charging mode | Select: Default, Awattar, AutomaticStop | `lmo` |
+| Force State | Select: Neutral, Off, On | `frc` |
+| Phase switching | Select: Auto, 1 phase, 3 phases | `psm` |
+| Force single phase | Switch | `fsp` |
+| Access control | Select: Open, Wait | `acs` |
+| Cable lock | Select: Normal, AutoUnlock, AlwaysLock | `ust` |
+| Charging energy limit | Number in Wh | `dwo` |
+| Car state | Sensor: Idle, Charging, WaitCar, Complete, Error | `car` |
+| Charging reason | Sensor with 25 plain text states | `modelStatus` |
+| Error state | Sensor with plain text | `err` |
+| Allowed current of the car | Sensor in A | `acu` |
+| Charging allowed | Binary sensor | `alw` |
 
-Der **Force State** ist der Weg, um das Laden sofort zu starten oder zu stoppen. `On` erzwingt das Laden, `Off` unterbindet es, `Neutral` überlässt die Entscheidung dem eingestellten Lademodus.
+The **Force State** is the way to start or stop charging immediately. `On` forces charging, `Off` prevents it, `Neutral` leaves the decision to the charging mode that is set.
 
-### Messwerte
+### Measurements
 
-Spannung, Strom, Leistung und Leistungsfaktor für alle drei Phasen und den Neutralleiter, dazu Frequenz, Temperatursensoren, Gesamtenergie, gespeicherte Gesamtenergie und Energie seit dem Anstecken.
+Voltage, current, power and power factor for all three phases and the neutral conductor, plus frequency, temperature sensors, total energy, stored total energy and energy since plug-in.
 
-### RFID und Transponder
+### RFID and transponders
 
-| Funktion | Typ | Property |
+| Function | Type | Property |
 |---|---|---|
-| Registrierte Karten | Sensor, Anzahl mit Liste in den Attributen, ab Werk aktiv. Nur bei Geräten, die die Liste `cards` melden | `cards` |
-| Aktive Transaktion | Zahl, setzbar, ab Werk aktiv | `trx` |
-| Chip-Entitäten | Je Chip Energie gesamt, Energie letzte Ladung und lädt | aus `cards` oder aus `c0n` bis `c9n`, `c0e` bis `c9e`, `c0i` bis `c9i` |
+| Registered cards | Sensor, number with a list in the attributes, active by default. Only on devices that report the list `cards` | `cards` |
+| Active transaction | Number, can be set, active by default | `trx` |
+| Chip entities | Per chip total energy, last charge energy and charging | from `cards` or from `c0n` to `c9n`, `c0e` to `c9e`, `c0i` to `c9i` |
 
-Über `trx` lässt sich eine Ladung auch ohne physisches Vorhalten der Karte freigeben. `0` bedeutet ohne Karte, `1` steht für die erste Karte, `2` für die zweite und so weiter.
+With `trx` a charge can be released without physically holding the card to the device. `0` means without a card, `1` is the first card, `2` the second and so on.
 
-Die Entitäten für die einzelnen Karten werden beim Start anhand der tatsächlich vorhandenen Karten angelegt. Nach dem Anlegen oder Löschen einer Karte muss die Integration neu geladen werden.
+The entities for the individual cards are created at start-up based on the cards that actually exist. After adding or deleting a card the integration has to be reloaded.
 
-### PV-Überschuss und Wechselrichter
+### PV surplus and inverter
 
-Überschussladen ein und aus, Startleistung, Stopp-Hysterese, Umschaltschwelle auf drei Phasen, Phasen-Hysterese, Nulleinspeisung mit Offset und Batteriegrenze.
+Surplus charging on and off, starting power, stop hysteresis, threshold for switching to three phases, phase hysteresis, zero feed-in with offset, and battery limit.
 
-Vom Fronius-Wechselrichter kommen zusätzlich PV-Leistung, Netzbezug, Speicherleistung, Speicherladestand und die jeweiligen Mittelwerte.
+The Fronius inverter additionally provides PV power, grid draw, battery power, battery charge level and the respective averages.
 
-### Awattar und dynamische Preise
+### Awattar and dynamic prices
 
-Land, Höchstpreis, aktueller Marktpreis mit Start- und Endzeit, vollständige Preisliste in den Attributen und die Anzeige, ob dynamische Preise verwendet werden.
+Country, maximum price, current market price with start and end time, complete price list in the attributes, and whether dynamic prices are used.
 
-### Lastmanagement
+### Load management
 
-Lastmanagement ein und aus, Typ statisch oder dynamisch, Gesamtstrom der Gruppe, Gruppenkennung, Priorität, Prioritäts-Offset, Rückfallstrom und Lastzuordnung.
+Load management on and off, static or dynamic type, total current of the group, group ID, priority, priority offset, fallback current and load mapping.
 
-### Zeitpläne
+### Schedules
 
-Die Ladezeitpläne für Wochentag, Samstag und Sonntag werden mit ihrem Steuerungsmodus und den vollständigen Zeitbereichen in den Attributen angezeigt.
+The charging schedules for weekdays, Saturday and Sunday are shown with their control mode and the complete time ranges in the attributes.
 
-### Gerät und Diagnose
+### Device and diagnostics
 
-Firmware, Seriennummer, Modell, Anzeigename, WLAN-Signalstärke, Uhrzeit, Betriebsdauer, Neustartzähler und eine Schaltfläche zum Neustart.
+Firmware, serial number, model, display name, WiFi signal strength, time, uptime, restart counter and a button for restarting.
 
-## Lademodi
+## Charging modes
 
-Fronius nennt die drei Lademodi in seiner Dokumentation **Standard**, **Eco Mode** und **Next Trip Mode**. Genau so heißen sie auch in dieser Integration.
+In its documentation Fronius calls the three charging modes **Standard**, **Eco Mode** and **Next Trip Mode**. They have exactly the same names in this integration.
 
-Die zugrunde liegende API-Definition verwendet dafür interne Bezeichnungen (Default, Awattar, AutomaticStop). Die werden hier auf die Namen aus der Fronius-App übersetzt, damit die Anzeige zu dem passt, was Sie vom Gerät kennen.
+The underlying API definition uses internal names for them (Default, Awattar, AutomaticStop). They are translated here to the names from the Fronius app so that the display matches what you know from the device.
 
-Für das sofortige Starten oder Stoppen unabhängig vom Modus gibt es zusätzlich die Entität **Ladefreigabe erzwingen**. Sie ist standardmäßig deaktiviert.
+For starting or stopping immediately regardless of the mode there is also the entity **Force State**. It is disabled by default.
 
-## RFID-Chips und Zuordnung zum Fahrzeug
+## RFID chips and assignment to the car
 
-Wer mehrere Autos lädt, kann jedem einen NFC-Chip zuordnen. Der Wattpilot führt dann je Chip einen eigenen Energiezähler, und die Integration macht daraus Entitäten.
+If you charge several cars, you can assign an NFC chip to each. The Wattpilot then keeps a separate energy counter for each chip, and the integration turns them into entities.
 
-### Was angelegt wird
+### What is created
 
-Je angelerntem Chip entstehen drei Entitäten. Der Chipname aus der Wattpilot-App steht im Namen, sodass die Werte unmittelbar dem Fahrzeug zugeordnet sind. Heißt der Chip in der App "Zoe", lauten sie:
+Three entities are created for each learned chip. The chip name from the Wattpilot app is part of the name, so the values are directly assigned to the car. If the chip is called "Zoe" in the app, they are:
 
-| Entität | Bedeutung |
+| Entity | Meaning |
 |---|---|
-| Zoe Energie gesamt | Zählerstand des Chips über alle Ladungen, vom Wattpilot geführt |
-| Zoe Energie letzte Ladung | Energie der laufenden oder zuletzt mit diesem Chip gefahrenen Ladung |
-| Zoe lädt | Ja, solange dieser Chip die Transaktion hält und tatsächlich Strom fließt |
+| Zoe total energy | Counter of the chip over all charges, kept by the Wattpilot |
+| Zoe last charge energy | Energy of the current or most recent charge with this chip |
+| Zoe charging | Yes, as long as this chip holds the transaction and current is actually flowing |
 
-Dazu kommt einmalig **Aktive RFID-Karte**. Sie zeigt den Namen des Chips, der gerade vorgehalten wurde. Wird ohne Chip geladen oder läuft keine Ladung, bleibt sie leer, die Einzelheiten stehen dann in den Attributen.
+In addition there is **Active RFID card** once. It shows the name of the chip that was just held to the device. When charging without a chip, or when nothing is charging, it stays empty, and the details are in the attributes.
 
-Alle diese Entitäten sind sofort aktiv.
+All these entities are active right away.
 
-### Fürs Energie-Dashboard
+### For the energy dashboard
 
-Geeignet ist **Energie gesamt** je Chip. Das ist der Zähler des Wattpilot selbst, er läuft über alle Ladungen weiter.
+Use **total energy** of each chip. This is the counter of the Wattpilot itself and continues over all charges.
 
-**Energie letzte Ladung** bekommt bewusst keine Zustandsklasse und taucht daher nicht im Energie-Dashboard auf. Der Wert fällt zu Beginn jeder Ladung auf null zurück und taugt deshalb nicht als Zählerstand für die Langzeitstatistik.
+**Last charge energy** deliberately has no state class and therefore does not appear in the energy dashboard. The value falls back to zero at the start of each charge, so it is not suitable as a meter reading for long-term statistics.
 
-### Zwei Meldeformen der Chips
+### Two ways of reporting chips
 
-Je nach Firmware meldet der Wattpilot die Chips auf zwei Arten:
+Depending on the firmware, the Wattpilot reports the chips in two ways:
 
-| Form | Schlüssel | Inhalt |
+| Form | Key | Content |
 |---|---|---|
-| Liste | `cards` | eine Liste mit Name, Energie und Kennung je Chip |
-| Einzelschlüssel | `c0n` bis `c9n`, `c0e` bis `c9e`, `c0i` bis `c9i` | Name, Energie in Wh und ob eine Kennung hinterlegt ist, je Chip ein eigener Schlüssel |
+| List | `cards` | a list with name, energy and ID per chip |
+| Individual keys | `c0n` to `c9n`, `c0e` to `c9e`, `c0i` to `c9i` | Name, energy in Wh and whether an ID is stored, with a separate key for each chip |
 
-Die Schlüsselliste der go-e-API v2 führt die Einzelschlüssel ab Firmware 60.0 und vermerkt `cards` dort als entfernt. Die Integration liest ab Version 2.9.0 beide Formen. Bis 2.8.0 wurde nur die Liste gelesen. Bei einem Gerät mit Einzelschlüsseln entstanden deshalb keine Chip-Entitäten.
+The key list of the go-e API v2 contains the individual keys from firmware 60.0 and marks `cards` as removed there. From version 2.9.0 the integration reads both forms. Up to 2.8.0 only the list was read. For a device with individual keys no chip entities were therefore created.
 
-Bei Geräten mit Einzelschlüsseln gibt es den Sensor **Registrierte RFID-Karten** nicht, weil das Gerät die Liste nicht meldet. Die Chips erscheinen dann direkt als eigene Entitäten.
+Devices with individual keys do not have the sensor **Registered Cards** because the device does not report the list. The chips then appear directly as their own entities.
 
-### Wie die Zuordnung funktioniert
+### How the assignment works
 
-Der Wattpilot meldet nur zwei Dinge: die Liste der gespeicherten Chips und welcher davon gerade die Transaktion hält. Einen Zähler je Chip und Ladung gibt es nicht.
+The Wattpilot only reports two things: the list of stored chips and which of them currently holds the transaction. There is no counter per chip and charge.
 
-Die Integration merkt sich deshalb selbst, wie viel Energie geflossen ist, solange ein bestimmter Chip die Transaktion hält. Nach dem Abstecken bleibt der Wert stehen, bis mit demselben Chip wieder geladen wird. Über Neustarts von Home Assistant hinweg bleibt er erhalten.
+The integration therefore remembers by itself how much energy has flowed while a certain chip holds the transaction. After unplugging, the value stays until the same chip is used for charging again. It is kept across restarts of Home Assistant.
 
-Wird ohne Chip geladen, läuft die Energie in keinen Chipzähler. Das ist auch im Wattpilot so.
+When charging without a chip, the energy is not added to any chip counter. This is the same in the Wattpilot.
 
-### Wenn keine Chip-Entitäten erscheinen
+### If no chip entities appear
 
-Der Wattpilot schickt seinen Zustand beim Verbinden in mehreren Teilnachrichten. Die zugrunde liegende Bibliothek meldet die Verbindung aber schon als fertig, sobald irgendeine Änderungsnachricht eintrifft, auch wenn noch Teilnachrichten unterwegs sind.
+When connecting, the Wattpilot sends its state in several partial messages. The underlying library, however, reports the connection as ready as soon as any change message arrives, even if partial messages are still on their way.
 
-Die Integration wartet deshalb, bis sich die Liste der gemeldeten Werte über mehrere Durchläufe hinweg nicht mehr ändert, längstens zwanzig Sekunden. Nachzügler wie die Chipliste gehen so nicht mehr verloren.
+The integration therefore waits until the list of reported values no longer changes over several passes, for twenty seconds at most. This way, late values such as the chip list are no longer lost.
 
-Meldet der Wattpilot einen Wert erst später, etwa weil eine Funktion gerade erst eingeschaltet wurde, gilt er ab dann dauerhaft als vorhanden.
+If the Wattpilot only reports a value later, for example because a function has just been switched on, it counts as available permanently from then on.
 
-Falls dennoch Entitäten fehlen, hilft die Diagnose weiter: Unter Einstellungen, Geräte und Dienste beim Gerät auf **Diagnose herunterladen**. Die Datei zeigt, welche Werte das Gerät gemeldet hat, wie die Chipliste aussieht und welche Entitäten mangels Meldung übersprungen wurden. Unter `rfid` steht bei `kartenformat`, in welcher Form das Gerät die Chips meldet: `cards` für die Liste, `einzelschluessel` für `c0n` und folgende. Steht dort nichts, meldet das Gerät keine Chips.
+If entities are still missing, the diagnostics help: go to Settings, Devices & services and choose **Download diagnostics** on the device. The file shows which values the device reported, what the chip list looks like and which entities were skipped because nothing was reported. Under `rfid`, the entry `kartenformat` shows in which form the device reports the chips: `cards` for the list, `einzelschluessel` for `c0n` and following. If it is empty, the device reports no chips.
 
-### Neue Chips anlernen
+### Learning new chips
 
-Chips werden in der Wattpilot-App angelernt, nicht in Home Assistant.
+Chips are learned in the Wattpilot app, not in Home Assistant.
 
-Danach ist nichts weiter zu tun: Die Integration merkt, dass sich die Chipliste geändert hat, und lädt sich selbst neu, damit der neue Chip seine Entitäten bekommt. Dasselbe gilt beim Umbenennen und beim Löschen eines Chips.
+Nothing else needs to be done afterwards: the integration notices that the chip list has changed and reloads itself so that the new chip gets its entities. The same applies when a chip is renamed or deleted.
 
-Beim Umbenennen ändert sich nur der Anzeigename. Die eindeutige Kennung richtet sich nach der Position des Chips im Gerät, der bisherige Verlauf bleibt also erhalten.
+Renaming only changes the display name. The unique ID follows the position of the chip in the device, so the previous history is kept.
 
-### Freigeben ohne Chip
+### Releasing without a chip
 
-Die Entität **Aktive Transaktion** kann die Transaktion auch ohne physisches Vorhalten setzen. Null bedeutet ohne Chip, eins steht für den ersten Chip, zwei für den zweiten. Sie ist ab Werk aktiv.
+The entity **Transaction** can also set the transaction without physically holding a chip to the device. Zero means without a chip, one is the first chip, two the second. It is active by default.
 
-### Ab Werk aktiv
+### Active by default
 
-**Aktive Transaktion** und **Registrierte RFID-Karten** sind ab Version 2.9.0 ab Werk aktiv. Waren sie aus einer früheren Fassung noch deaktiviert, schaltet die Integration sie beim ersten Start ein. Home Assistant lädt die Integration danach einmal neu. Hat jemand eine der beiden Entitäten selbst deaktiviert, bleibt sie aus.
+**Transaction** and **Registered Cards** are active by default from version 2.9.0. If they were still disabled from an earlier version, the integration enables them at the first start. Home Assistant then reloads the integration once. If someone has disabled one of the two entities themselves, it stays off.
 
-### Einheit der Chipzähler
+### Unit of the chip counters
 
-Die API-Definition nennt für den Zähler je Chip keine Einheit. Für die Einzelschlüssel `c0e` bis `c9e` nennt die Schlüsselliste der go-e-API v2 ausdrücklich Wh. Für die Liste `cards` wird dieselbe Einheit angenommen.
+The API definition states no unit for the counter per chip. For the individual keys `c0e` to `c9e`, the key list of the go-e API v2 explicitly states Wh. The same unit is assumed for the list `cards`.
 
-Bitte einmal mit der Anzeige in der Wattpilot-App vergleichen. Falls es nicht passt, ist `CARD_ENERGY_UNIT` in `const.py` die Stelle zum Ändern.
+Please compare once with the display in the Wattpilot app. If it does not match, `CARD_ENERGY_UNIT` in `const.py` is the place to change it.
 
-## Was der Wattpilot nicht liefert
+## What the Wattpilot does not provide
 
-Der Wattpilot liest **keine Daten aus dem Fahrzeug** aus. Es gibt keinen Ladestand und keine Reichweite des Autos.
+The Wattpilot reads **no data from the car**. There is no charge level and no range of the car.
 
-Die Felder Fahrzeugtyp (`ct`) und Fahrzeugverbrauch (`cco`) sind Freitextangaben, die Sie selbst eintragen. Laut API-Definition werden sie ausschließlich für die App gespeichert.
+The fields vehicle type (`ct`) and vehicle consumption (`cco`) are free text that you enter yourself. According to the API definition they are stored only for the app.
 
-Der Wert `fbuf_akkuSOC` ist der Ladestand des **PV-Hausspeichers** am Fronius-Wechselrichter, nicht der des Fahrzeugs.
+The value `fbuf_akkuSOC` is the charge level of the **PV home battery** on the Fronius inverter, not that of the car.
 
-Abrufbar sind vom Fahrzeug nur der Anschlusszustand (`car`), der Strom, den das Fahrzeug ziehen darf (`acu`), und die Strombelastbarkeit des Kabels (`cbl`).
+From the car only the connection state (`car`), the current the car may draw (`acu`) and the current rating of the cable (`cbl`) are available.
 
-## Dienst: Parameter setzen
+## Service: set a parameter
 
-Für Parameter ohne eigene Entität gibt es den Dienst `fronius_wattpilot_lutarym.set_property`.
+For parameters without their own entity there is the service `fronius_wattpilot_lutarym.set_property`.
 
 ```yaml
 action: fronius_wattpilot_lutarym.set_property
 data:
-  device_id: <Ihr Wattpilot>
+  device_id: <your Wattpilot>
   property: amp
   value: 16
 ```
 
-## Nur vorhandene Entitäten
+## Only existing entities
 
-Beim Verbinden prüft die Integration, welche Werte Ihr Wattpilot tatsächlich meldet. Es werden nur dafür Entitäten angelegt.
+When connecting, the integration checks which values your Wattpilot actually reports. Entities are only created for those.
 
-Das ist sinnvoll, weil nicht jedes Gerät alle Werte liefert. Ohne angeschlossenen Fronius-Wechselrichter gibt es keine PV-Werte, ohne eingerichtetes Lastmanagement keine Gruppenwerte, und je nach Firmware fehlen einzelne Angaben ganz.
+This makes sense because not every device provides all values. Without a connected Fronius inverter there are no PV values, without load management no group values, and depending on the firmware some details are missing completely.
 
-So bleibt die Entitätenliste auf das beschränkt, was bei Ihnen wirklich existiert.
+This keeps the entity list limited to what really exists in your installation.
 
-### Wie die Prüfung abläuft
+### How the check works
 
-Der Wattpilot meldet seinen Zustand manchmal in mehreren Teilnachrichten. Die Integration wartet deshalb nach dem Verbinden, bis keine neuen Werte mehr eintreffen, längstens acht Sekunden. Erst danach wird entschieden, welche Entitäten angelegt werden.
+The Wattpilot sometimes reports its state in several partial messages. After connecting, the integration therefore waits until no new values arrive, for eight seconds at most. Only then is it decided which entities are created.
 
-Bei zusammengesetzten Werten wird zusätzlich geprüft, ob der Einzelwert wirklich vorhanden ist. Meldet Ihr Gerät im Messwerte-Array nur die drei Spannungen, entstehen auch nur diese drei Entitäten und nicht die übrigen dreizehn.
+For composite values it is also checked whether the individual value really exists. If your device reports only the three voltages in the array of measurements, only these three entities are created and not the other thirteen.
 
-Werte, die gemeldet werden aber gerade leer sind, gelten als vorhanden. Die aktive Transaktion ist zum Beispiel leer, solange keine Karte verwendet wird. Die Entität wird trotzdem angelegt.
+Values that are reported but currently empty count as available. The active transaction, for example, is empty as long as no card is used. The entity is created anyway.
 
-Meldet das Gerät wider Erwarten gar nichts, werden vorsorglich alle Entitäten angelegt und eine Warnung ins Protokoll geschrieben.
+If the device unexpectedly reports nothing at all, all entities are created as a precaution and a warning is written to the log.
 
-### Abschalten
+### Switching it off
 
-Unter Einstellungen, Geräte und Dienste, bei der Integration auf **Konfigurieren** lässt sich die Prüfung abschalten. Dann werden wieder alle 254 möglichen Entitäten angelegt.
+Under Settings, Devices & services, choose **Configure** on the integration to switch the check off. Then all 254 possible entities are created again.
 
-Nach dem Umschalten lädt die Integration automatisch neu.
+After the change the integration reloads automatically.
 
-### Aufräumen alter Entitäten
+### Cleaning up old entities
 
-Home Assistant löscht Entitäten nicht von selbst, wenn eine Integration sie nicht mehr anlegt. Sie bleiben als **Nicht verfügbar** in der Liste stehen.
+Home Assistant does not delete entities by itself when an integration no longer creates them. They stay in the list as **Unavailable**.
 
-Die Integration räumt diese Reste beim Start automatisch weg. Betroffen sind zwei Fälle: Entitäten aus älteren Fassungen dieser Integration und Werte, die Ihr Gerät nicht liefert.
+The integration removes these leftovers automatically at start-up. Two cases are affected: entities from older versions of this integration and values your device does not provide.
 
-Aus Vorsicht wird nichts gelöscht, wenn die Verfügbarkeitsprüfung abgeschaltet ist, wenn das Gerät beim Verbinden gar nichts gemeldet hat oder wenn überhaupt keine Entität angelegt wurde. Ein einmaliger Aussetzer beim Verbinden soll nicht den Verlauf einer Entität vernichten.
+To be safe, nothing is deleted if the availability check is switched off, if the device reported nothing at all when connecting, or if no entity was created at all. A single dropout while connecting should not destroy the history of an entity.
 
-Was entfernt wurde, steht im Protokoll.
+What was removed is written to the log.
 
-### Warum manche Werte fehlen
+### Why some values are missing
 
-Nicht jeder Wert existiert auf jedem Gerät. Drei Beispiele, die die API-Definition ausdrücklich als gerätespezifisch führt: Stromabweichung, Leistungsabweichung und Alter der Wechselrichterdaten gibt es nur bei einer anderen Gerätevariante, nicht beim Fronius Wattpilot.
+Not every value exists on every device. Three examples that the API definition explicitly lists as device-specific: current deviation, power deviation and age of the inverter data only exist on another device variant, not on the Fronius Wattpilot.
 
-Welche Werte Ihr Gerät meldet, zeigt das Protokoll bei eingeschalteter Fehlersuche.
+Which values your device reports is shown in the log when debugging is switched on.
 
-## Sprachen
+## Languages
 
-Die Integration ist vollständig übersetzt in **Deutsch, Englisch und Französisch**.
+The integration is completely translated into **German, English, French and Japanese**.
 
-Übersetzt sind alle 254 Entitätsnamen, die Zustandswerte der Auswahllisten und Statussensoren, der Einrichtungsdialog und die Beschreibung des Dienstes.
+All 254 entity names, the state values of the select lists and status sensors, the setup dialog and the description of the service are translated.
 
-Die Sprache richtet sich nach der Spracheinstellung Ihres Home-Assistant-Benutzerkontos. Sie lässt sich unter dem Benutzerprofil unten links ändern.
+The language follows the language setting of your Home Assistant user account. It can be changed in the user profile at the bottom left.
 
-Rein technische Kennungen bleiben unübersetzt, etwa die Neustartgründe des Mikrocontrollers oder die Flash-Betriebsarten. Diese stehen ausschließlich auf Diagnose-Entitäten, die standardmäßig deaktiviert sind.
+Purely technical identifiers stay untranslated, such as the restart reasons of the microcontroller or the flash modes. They only appear on diagnostic entities that are disabled by default.
 
-Die Übersetzungen liegen in `custom_components/fronius_wattpilot_lutarym/translations/` und können dort angepasst werden.
+The translations are in `custom_components/fronius_wattpilot_lutarym/translations/` and can be adjusted there.
 
 ## Installation
 
 ### HACS
 
-Dieses GitHub-Repository als benutzerdefiniertes Repository mit der Kategorie `Integration` hinzufügen und installieren.
+Add this GitHub repository as a custom repository with the category `Integration` and install it.
 
-### Manuell
+### Manual
 
-Den Ordner `custom_components/fronius_wattpilot_lutarym` nach `/config/custom_components/` kopieren.
+Copy the folder `custom_components/fronius_wattpilot_lutarym` to `/config/custom_components/`.
 
-Danach Home Assistant neu starten und unter Einstellungen, Geräte und Dienste die Integration **Fronius Wattpilot by Lutarym** hinzufügen.
+Then restart Home Assistant and add the integration **Fronius Wattpilot by Lutarym** under Settings, Devices & services.
 
-## Einrichtung
+## Setup
 
-Benötigt werden nur die lokale IP-Adresse und das Wattpilot-Passwort. Das Passwort ist dasselbe, das in der Wattpilot-App vergeben wurde.
+Only the local IP address and the Wattpilot password are needed. The password is the one set in the Wattpilot app.
 
-### Verbindung nachträglich ändern
+### Changing the connection later
 
-Hat der Wattpilot eine neue IP-Adresse bekommen oder wurde das Passwort in der App geändert, muss die Integration nicht entfernt werden.
+If the Wattpilot has received a new IP address or the password was changed in the app, the integration does not have to be removed.
 
-Unter Einstellungen, Geräte und Dienste bei der Integration auf die drei Punkte klicken und **Neu konfigurieren** wählen. Dort lassen sich Adresse und Passwort ändern. Die bisherige Adresse ist bereits eingetragen.
+Under Settings, Devices & services, click the three dots on the integration and choose **Reconfigure**. Address and password can be changed there. The previous address is already filled in.
 
-Die Integration prüft dabei, ob unter der neuen Adresse noch derselbe Wattpilot antwortet. Ist es ein anderes Gerät, wird abgebrochen. So bleiben Entitäten und Verläufe eindeutig einem Gerät zugeordnet. Ein zweiter Wattpilot wird stattdessen als eigene Integration hinzugefügt.
+The integration checks whether the same Wattpilot still answers at the new address. If it is a different device, the process is cancelled. This way entities and histories stay clearly assigned to one device. A second Wattpilot is added as a separate integration instead.
 
-### Passwort erneut abfragen
+### Asking for the password again
 
-Lehnt der Wattpilot das gespeicherte Passwort ab, erkennt die Integration das als Anmeldefehler und nicht als Verbindungsproblem. Home Assistant fragt dann von selbst nach dem neuen Passwort. Die Adresse bleibt unverändert.
+If the Wattpilot rejects the stored password, the integration recognises this as a login error and not as a connection problem. Home Assistant then asks for the new password by itself. The address stays unchanged.
 
-Auch bei der Einrichtung wird unterschieden: Ein abgelehntes Passwort wird als solches gemeldet, nicht als nicht erreichbares Gerät.
+The setup also makes this distinction: a rejected password is reported as such, not as an unreachable device.
 
-### Einstellungen
+### Settings
 
-Über **Konfigurieren** bei der Integration lässt sich einstellen, ob nur vorhandene Entitäten angelegt werden. Siehe den Abschnitt weiter oben.
+With **Configure** on the integration you set whether only existing entities are created. See the section above.
 
-## Aktualisierung der Werte
+## Updating the values
 
-Die Werte kommen per WebSocket-Push, also unmittelbar bei jeder Änderung im Gerät. Ein fester Abrufzyklus ist dafür nicht nötig.
+The values arrive by WebSocket push, so immediately with every change in the device. A fixed polling cycle is not needed.
 
-Zusätzlich läuft alle 60 Sekunden eine Prüfung, ob die Verbindung noch steht. Bricht sie ab, wird automatisch neu verbunden, mit wachsender Wartezeit von 10 bis maximal 300 Sekunden.
+In addition, a check every 60 seconds tests whether the connection is still up. If it breaks, it is re-established automatically, with increasing waiting times from 10 to at most 300 seconds.
 
-## Verhalten beim Start
+## Behaviour at start-up
 
-Die Bibliothek `wattpilot-api` liest beim ersten Zugriff eine Beschreibungsdatei von der Festplatte. Home Assistant meldet solche Zugriffe als Fehler, wenn sie den laufenden Betrieb kurzzeitig anhalten.
+On first access the library `wattpilot-api` reads a description file from the disk. Home Assistant reports such access as an error if it briefly stops normal operation.
 
-Die Integration lädt diese Datei deshalb in einem Hintergrund-Thread und behält sie danach im Speicher. Sie wird nur einmal geladen, auch wenn mehrere Wattpilot eingerichtet sind.
+The integration therefore loads this file in a background thread and then keeps it in memory. It is loaded only once, even if several Wattpilots are set up.
 
-Eine Sache bleibt: Bei jeder Anmeldung berechnet die Bibliothek das Passwort neu, was etwa 300 Millisekunden dauert. Das geschieht innerhalb der Bibliothek und lässt sich von der Integration aus nicht verlagern. Es fällt nur beim Verbindungsaufbau an, nicht im laufenden Betrieb, und wird von Home Assistant nicht als Fehler gemeldet.
+One thing remains: with every login the library recalculates the password, which takes about 300 milliseconds. This happens inside the library and cannot be moved by the integration. It only occurs when connecting, not during normal operation, and Home Assistant does not report it as an error.
 
-## Neuladen der Integration
+## Reloading the integration
 
-Ändert sich etwas an der Konfiguration, muss die Integration neu geladen werden. Das geschieht an genau einer Stelle, nämlich über den Update-Listener.
+If something changes in the configuration, the integration has to be reloaded. This happens in exactly one place, namely the update listener.
 
-Die Dialoge selbst laden bewusst nicht zusätzlich neu. Seit Home Assistant 2026.6 wird die Kombination aus beidem beanstandet, weil sonst zweimal hintereinander neu geladen wird. Ab Fassung 2026.12 wäre das ein Fehler.
+The dialogs themselves deliberately do not reload in addition. Since Home Assistant 2026.6 the combination of both is flagged because it would otherwise reload twice in a row. From version 2026.12 this would be an error.
 
-## Zu den Energiezählern
+## About the energy counters
 
-Der Wattpilot liefert zwei Gesamtzähler. **Gesamtenergie** ist ein hochgerechneter Live-Wert, **Gesamtenergie gespeichert** der tatsächlich gespeicherte Wert ohne diese Hochrechnung.
+The Wattpilot provides two total counters. **Energy Counter Total** is an extrapolated live value, **Energy Total Persisted** is the value actually stored, without this extrapolation.
 
-Der Live-Wert kann deshalb gelegentlich um wenige Wattstunden zurückspringen, wenn der gespeicherte Wert nachzieht. Alle Energiezähler sind daher als **total** geführt und nicht als streng steigend. Genau das empfiehlt auch die API-Definition.
+The live value can therefore occasionally jump back by a few watt hours when the stored value catches up. All energy counters are therefore declared as **total** and not as strictly increasing. This is also what the API definition recommends.
 
-Für das Energie-Dashboard ist das geeignet. Wer den ruhigeren Verlauf möchte, kann stattdessen **Gesamtenergie gespeichert** aktivieren.
+It is suitable for the energy dashboard. If you prefer the smoother curve, you can enable **Energy Total Persisted** instead.
 
-## Hinweis zu den Leistungswerten
+## Note on the power values
 
-Die Leistungswerte je Phase stammen aus dem Messwerte-Array `nrg` und werden unverändert in Watt angezeigt. Bitte einmal mit der Anzeige in der Wattpilot-App vergleichen. Die Bibliothek `wattpilot-api` skaliert diese Werte für ihre eigenen Eigenschaften mit dem Faktor 0,001, was auf eine abweichende Einheit hindeuten könnte. Die API-Definition macht dazu keine eindeutige Angabe.
+The power values per phase come from the measurement array `nrg` and are shown unchanged in watts. Please compare once with the display in the Wattpilot app. The library `wattpilot-api` scales these values by a factor of 0.001 for its own properties, which could indicate a different unit. The API definition gives no clear information on this.
 
-## Wichtig
+## Important
 
-Das lokale Wattpilot-Protokoll ist keine offizielle öffentliche Fronius-Schnittstelle. Dieses Projekt nutzt die quelloffene Umsetzung `wattpilot-api`.
+The local Wattpilot protocol is not an official public Fronius interface. This project uses the open source implementation `wattpilot-api`.
 
-Der WebSocket-Zugang des Wattpilot sollte nicht aus dem Internet erreichbar sein.
+The WebSocket access of the Wattpilot should not be reachable from the internet.
 
-## Diagnose
+## Diagnostics
 
-Unter Einstellungen, Geräte und Dienste beim Gerät gibt es **Diagnose herunterladen**. Die Datei enthält:
+Under Settings, Devices & services the device has **Download diagnostics**. The file contains:
 
-- alle vom Wattpilot gemeldeten Werte samt der daraus abgeleiteten Einzelwerte
-- die vollständige Chipliste mit Namen, Zählerständen und der Angabe, ob eine Kennung hinterlegt ist
-- in welcher Form das Gerät die Chips meldet (`kartenformat`)
-- die laufende Transaktion und die Zugangsfreigabe
-- welche Entitäten mangels Meldung übersprungen wurden
+- all values reported by the Wattpilot including the individual values derived from them
+- the complete chip list with names, counters and whether an ID is stored
+- in which form the device reports the chips (`kartenformat`)
+- the current transaction and the access control
+- which entities were skipped because nothing was reported
 
-Zugangsdaten und Angaben, die das Gerät im Netz auffindbar machen, sind darin durch einen Platzhalter ersetzt.
+Credentials and details that make the device findable on the network are replaced by a placeholder.
 
-## Verhalten unter Last
+## Behaviour under load
 
-Die Bibliothek meldet jede geänderte Property einzeln. Eine Vollstatus-Nachricht des Wattpilot enthält rund 300 davon. Würde jede einzeln verarbeitet, schriebe jede Entität bei einer einzigen Nachricht dreihundertmal ihren Zustand neu.
+The library reports every changed property individually. A full status message from the Wattpilot contains about 300 of them. If each were processed individually, every entity would write its state three hundred times for a single message.
 
-Die Integration sammelt deshalb die Änderungen und verarbeitet sie einmal am Ende des laufenden Durchlaufs. Aus einer Nachricht wird genau eine Aktualisierung, ohne spürbare Verzögerung.
+The integration therefore collects the changes and processes them once at the end of the current pass. One message becomes exactly one update, without noticeable delay.
 
-Die vollständigen Inhalte zusammengesetzter Werte, etwa die Chipliste oder die Liste gefundener WLAN-Netze, stehen in den Attributen, werden aber nicht in die Verlaufsdatenbank geschrieben.
+The complete contents of composite values, such as the chip list or the list of WiFi networks found, are in the attributes but are not written to the history database.
 
-## Fehlersuche
+## Debugging
 
 ```yaml
 logger:
@@ -350,6 +352,6 @@ logger:
     wattpilot_api: debug
 ```
 
-## Lizenz
+## License
 
-GNU General Public License v3.0 (GPL-3.0), siehe LICENSE.
+GNU General Public License v3.0 (GPL-3.0), see LICENSE.
